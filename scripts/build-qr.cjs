@@ -1,2 +1,1 @@
-const fs=require('node:fs');
-fs.copyFileSync(require.resolve('qrcode/package.json').replace(/package\.json$/,'build/qrcode.js'),'public/qrcode.js');
+require('esbuild').buildSync({stdin:{contents:"export {toCanvas} from 'qrcode';",resolveDir:process.cwd()},bundle:true,platform:'browser',format:'esm',outfile:'public/qrcode.js'});
