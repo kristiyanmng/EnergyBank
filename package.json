@@ -1,0 +1,14 @@
+{
+  "name": "energy-bank",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check src/worker.js",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply energy-bank-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
