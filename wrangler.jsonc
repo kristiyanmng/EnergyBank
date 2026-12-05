@@ -13,5 +13,11 @@
       "database_name": "energy-bank-db",
       "database_id": "109e8e32-dbd1-494c-9c59-443890ae61d8"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PRODUCT_FILES",
+      "bucket_name": "energy-bank-product-files"
+    }
   ]
 }
