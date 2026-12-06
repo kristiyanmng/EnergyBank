@@ -1,0 +1,14 @@
+CREATE TABLE credit_terms(school_id TEXT PRIMARY KEY REFERENCES schools(id),apr INTEGER NOT NULL CHECK(apr BETWEEN 0 AND 60),min_amount INTEGER NOT NULL CHECK(min_amount>=10),max_amount INTEGER NOT NULL CHECK(max_amount BETWEEN min_amount AND 100000),min_months INTEGER NOT NULL CHECK(min_months>=1),max_months INTEGER NOT NULL CHECK(max_months BETWEEN min_months AND 36));
+CREATE TABLE credit_monthly(id TEXT PRIMARY KEY,school_id TEXT NOT NULL REFERENCES schools(id),borrower TEXT NOT NULL REFERENCES users(id),principal INTEGER NOT NULL CHECK(principal>0),months INTEGER NOT NULL CHECK(months BETWEEN 1 AND 36),apr INTEGER NOT NULL CHECK(apr BETWEEN 0 AND 60),schedule TEXT NOT NULL,paid INTEGER NOT NULL DEFAULT 0,waived INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN('pending','active','rejected','paid')),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,approved_at TEXT,approved_by TEXT REFERENCES users(id));
+CREATE UNIQUE INDEX credit_monthly_open ON credit_monthly(borrower) WHERE status IN('pending','active');
+CREATE TABLE credit_monthly_payments(id TEXT PRIMARY KEY,loan_id TEXT NOT NULL REFERENCES credit_monthly(id),amount INTEGER NOT NULL CHECK(amount>0),waived INTEGER NOT NULL DEFAULT 0 CHECK(waived>=0),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TRIGGER credit_monthly_disburse AFTER UPDATE OF status ON credit_monthly WHEN OLD.status='pending' AND NEW.status='active' BEGIN
+ INSERT INTO transfers(id,school_id,source,destination,amount,actor,reason) VALUES(NEW.id,NEW.school_id,(SELECT id FROM accounts WHERE school_id=NEW.school_id AND kind='reserve'),(SELECT id FROM accounts WHERE owner_id=NEW.borrower AND school_id=NEW.school_id AND kind='personal'),NEW.principal,NEW.approved_by,'Учебен кредит');
+END;
+CREATE TRIGGER credit_monthly_payment BEFORE INSERT ON credit_monthly_payments BEGIN
+ SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM credit_monthly l WHERE l.id=NEW.loan_id AND l.status='active' AND NEW.amount+NEW.waived<=json_extract(l.schedule,'$.total')-l.paid AND (NEW.waived=0 OR NEW.amount+NEW.waived=json_extract(l.schedule,'$.total')-l.paid)) THEN RAISE(ABORT,'invalid payment') END;
+END;
+CREATE TRIGGER credit_monthly_apply AFTER INSERT ON credit_monthly_payments BEGIN
+ INSERT INTO transfers(id,school_id,source,destination,amount,actor,reason) SELECT NEW.id,l.school_id,(SELECT id FROM accounts WHERE owner_id=l.borrower AND school_id=l.school_id AND kind='personal'),(SELECT id FROM accounts WHERE school_id=l.school_id AND kind='reserve'),NEW.amount,l.borrower,'Погасяване на учебен кредит' FROM credit_monthly l WHERE l.id=NEW.loan_id;
+ UPDATE credit_monthly SET paid=paid+NEW.amount,waived=NEW.waived,status=CASE WHEN paid+NEW.amount+NEW.waived=json_extract(schedule,'$.total') THEN 'paid' ELSE 'active' END WHERE id=NEW.loan_id;
+END;
