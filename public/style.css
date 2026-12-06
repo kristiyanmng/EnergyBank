@@ -56,3 +56,11 @@
 
 /* Compact authenticated toolbar without greeting */
 .workspace>nav{grid-column:1/-1;margin:0;justify-content:flex-end;pointer-events:auto;order:0}.workspace>nav button{width:auto}
+
+/* Compact banking subnavigation, independent of full-width form buttons. */
+.workspace .feature-tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;padding:5px;margin:0 0 22px;border:1px solid #94a3b844;border-radius:12px;background:#94a3b80b;width:fit-content;max-width:100%}
+.workspace .feature-tabs>button{flex:0 0 auto;width:auto;min-width:0;max-width:100%;min-height:36px;padding:8px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font-size:13px;font-weight:600;line-height:1.35;white-space:normal;text-align:center;box-shadow:none}
+.workspace .feature-tabs>button.active{background:#ea580c;color:#fff;border-color:#ea580c}
+.workspace .feature-tabs>button:not(.active):hover{background:#94a3b820}
+@media screen and (max-width:760px){.workspace .feature-tabs{width:100%;gap:5px;margin-bottom:16px}.workspace .feature-tabs>button{min-height:44px;padding:8px 11px;font-size:12px;flex:0 0 auto}}
+@media print{.workspace .feature-tabs{display:none!important}}
