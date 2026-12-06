@@ -53,3 +53,6 @@
 @media screen and (min-width:1400px){main{grid-template-columns:244px minmax(0,1fr)}.credit-table{min-width:0}.credit-table th,.credit-table td{padding:14px 12px}}
 @media screen and (min-width:851px) and (max-width:900px){.workspace>section{grid-column:1/-1;width:100%}.credit-table-wrap{overflow-x:auto}}
 @media screen and (max-width:850px){.credit-table tbody td:last-child{grid-column:1/-1;align-items:flex-start}}
+
+/* Compact authenticated toolbar without greeting */
+.workspace>nav{grid-column:1/-1;margin:0;justify-content:flex-end;pointer-events:auto;order:0}.workspace>nav button{width:auto}
