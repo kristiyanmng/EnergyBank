@@ -29,3 +29,27 @@
 .credit-plan{margin:20px 0;min-width:0}.credit-plan summary{cursor:pointer;font-size:16px;font-weight:700;padding:12px 0}.credit-plan summary span{float:right;font-size:12px;font-weight:500;opacity:.75}.credit-table-wrap{overflow-x:auto;border:1px solid #94a3b844;border-radius:12px;min-width:0}.credit-table{width:100%;font-size:13px;font-variant-numeric:tabular-nums}.credit-table th,.credit-table td{padding:13px 10px;border-bottom:1px solid #94a3b833;white-space:nowrap}.credit-table th{background:#94a3b814}.credit-table th:nth-child(n+3):nth-child(-n+6),.credit-table td:nth-child(n+3):nth-child(-n+6){text-align:right}.credit-table tbody tr:nth-child(even){background:#94a3b80b}.credit-table tfoot{background:#94a3b814;font-weight:700}.credit-table tfoot td,.credit-table tfoot th{border-bottom:0}.credit-contract form{margin-top:16px}
 #monthly-credit-request{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#monthly-credit-quote,#monthly-credit-request>button{grid-column:1/-1}#monthly-credit-quote{padding:16px;border:1px solid #ea580c55;border-radius:12px;line-height:1.7;background:#ea580c09}
 @media(max-width:850px){.credit-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.credit-table-wrap{overflow:visible;border:0}.credit-table,.credit-table tbody{display:block;width:100%}.credit-table thead,.credit-table tfoot{display:none}.credit-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;border:1px solid #94a3b844;border-radius:12px;padding:14px;margin-bottom:10px}.credit-table tbody td{display:flex;flex-direction:column;gap:5px;border:0;padding:0;text-align:left!important;white-space:normal;overflow-wrap:anywhere;font-weight:600}.credit-table tbody td:before{content:attr(data-label);font-size:11px;font-weight:400;opacity:.75}.credit-table tbody td:nth-child(3){grid-column:1/-1;font-size:20px;border-top:1px solid #94a3b833;padding-top:10px}.credit-table tbody td:last-child{grid-column:1/-1;align-items:flex-start}.credit-plan summary span{float:none;margin-left:8px}#monthly-credit-request{grid-template-columns:1fr}}
+
+/* Desktop workspace: active screens occupy the full content column. */
+@media screen and (min-width: 901px){
+ main{grid-template-columns:220px minmax(0,1fr)}
+ .workspace{width:100%;max-width:none;min-width:0;padding:28px clamp(16px,2vw,36px);grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workspace>section,.workspace>.feature-hub,.workspace>.bank-home{grid-column:1/-1;width:100%;max-width:none;min-width:0}
+ .feature-panel,.feature-block{width:100%;max-width:none;min-width:0}
+ .credit-contract{width:100%;max-width:none;padding:20px}
+ .credit-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .credit-table-wrap{overflow-x:auto;max-width:100%}
+ .credit-table{display:table;width:100%;min-width:820px;table-layout:auto}
+ .credit-table thead{display:table-header-group}.credit-table tbody{display:table-row-group}.credit-table tfoot{display:table-footer-group}
+ .credit-table tbody tr{display:table-row}
+ .credit-table tbody td{display:table-cell;white-space:nowrap;padding:12px 8px;border-bottom:1px solid #94a3b833;font-size:13px;font-weight:400}
+ .credit-table tbody td:before{display:none}
+ .credit-table th{white-space:normal;padding:12px 8px}
+ .credit-table tbody td:nth-child(3){font-size:13px;font-weight:700}
+ .credit-table tbody td:nth-child(n+3):nth-child(-n+6){text-align:right}
+ .credit-table tbody td:last-child{white-space:normal}
+ .feature-tabs{flex-wrap:wrap}
+}
+@media screen and (min-width:1400px){main{grid-template-columns:244px minmax(0,1fr)}.credit-table{min-width:0}.credit-table th,.credit-table td{padding:14px 12px}}
+@media screen and (min-width:851px) and (max-width:900px){.workspace>section{grid-column:1/-1;width:100%}.credit-table-wrap{overflow-x:auto}}
+@media screen and (max-width:850px){.credit-table tbody td:last-child{grid-column:1/-1;align-items:flex-start}}
