@@ -4,7 +4,10 @@ const ibanSeq=value=>{const v=String(value||'').replace(/\s/g,'').toUpperCase();
 const json=(v,s=200)=>Response.json(v,{status:s});
 const id=()=>crypto.randomUUID();
 async function hash(p,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(s),iterations:100000,hash:'SHA-256'},k,256)),x=>x.toString(16).padStart(2,'0')).join('')}
-export default {async fetch(r,e){const u=new URL(r.url);if(!u.pathname.startsWith('/api/'))return e.ASSETS.fetch(r);const db=e.DB,q=(s,...a)=>db.prepare(s).bind(...a);try{
+export default {async scheduled(event,e,ctx){const db=e.DB;const statement=db.prepare(`INSERT INTO maintenance_charges(account_id,period)
+ SELECT m.account_id,m.months_charged+1 FROM account_maintenance m JOIN accounts a ON a.id=m.account_id JOIN accounts r ON r.school_id=a.school_id AND r.kind='reserve'
+ WHERE a.balance>=5 AND a.kind='personal' AND date('now')>=date(m.started_on,'start of month','+'||(m.months_charged+1)||' months','+'||(min(CAST(strftime('%d',m.started_on) AS INTEGER),CAST(strftime('%d',date(m.started_on,'start of month','+'||(m.months_charged+2)||' months','-1 day')) AS INTEGER))-1)||' days')
+ ORDER BY m.account_id LIMIT 500`);await statement.run();},async fetch(r,e){const u=new URL(r.url);if(!u.pathname.startsWith('/api/'))return e.ASSETS.fetch(r);const db=e.DB,q=(s,...a)=>db.prepare(s).bind(...a);try{
 const path=u.pathname;const b=r.method==='POST'&&path!=='/api/store/files/upload'?await r.json():{};
 if(r.method==='POST'&&r.headers.get('origin')!==u.origin)return json({error:'Невалиден origin'},403);
 if(path==='/api/setup'&&r.method==='POST'){if(!e.SETUP_SECRET||b.secret!==e.SETUP_SECRET||typeof b.password!=='string'||b.password.length<12)return json({error:'Невалидни данни'},403);const s=id(),h=await hash(b.password,s);const x=await q("INSERT INTO users(id,username,name,role,salt,password_hash) SELECT 'root',?,'Super Admin','superadmin',?,? WHERE NOT EXISTS(SELECT 1 FROM users WHERE role='superadmin')",b.username,s,h).run();return json({ok:!!x.meta.changes});}
