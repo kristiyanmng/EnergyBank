@@ -1,0 +1,2 @@
+CREATE TRIGGER archived_transfer_guard BEFORE INSERT ON transfers WHEN EXISTS(SELECT 1 FROM accounts ac JOIN user_security z ON z.user_id=ac.owner_id WHERE ac.id IN (NEW.source,NEW.destination) AND z.archived=1) BEGIN SELECT RAISE(ABORT,'Archived account'); END;
+DELETE FROM saved_recipients WHERE account_id IN (SELECT ac.id FROM accounts ac JOIN user_security z ON z.user_id=ac.owner_id WHERE z.archived=1);
