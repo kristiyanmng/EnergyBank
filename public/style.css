@@ -64,3 +64,11 @@
 .workspace .feature-tabs>button:not(.active):hover{background:#94a3b820}
 @media screen and (max-width:760px){.workspace .feature-tabs{width:100%;gap:5px;margin-bottom:16px}.workspace .feature-tabs>button{min-height:44px;padding:8px 11px;font-size:12px;flex:0 0 auto}}
 @media print{.workspace .feature-tabs{display:none!important}}
+
+/* Compact horizontal section tabs */
+.workspace .feature-tabs{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;padding:5px;margin:0 0 20px;width:fit-content;max-width:100%;border:1px solid #94a3b844;border-radius:12px}
+.workspace .feature-tabs>button{flex:0 0 auto!important;width:auto!important;min-width:0;max-width:100%;min-height:36px;padding:8px 14px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:13px;font-weight:600;line-height:1.35;white-space:normal;box-shadow:none}
+.workspace .feature-tabs>button.active{background:#ea580c;color:white}
+.workspace .feature-tabs>button:not(.active):hover{background:#94a3b820}
+@media screen and (max-width:760px){.workspace .feature-tabs>button{min-height:44px;padding:8px 11px;font-size:12px}}
+@media print{.workspace .feature-tabs{display:none!important}}
