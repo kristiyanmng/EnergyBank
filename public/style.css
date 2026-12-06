@@ -74,3 +74,5 @@
 @media print{.workspace .feature-tabs{display:none!important}}
 
 .home-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.home-hero{grid-column:1/-1;background:linear-gradient(120deg,#c2410c,#f97316);color:white;border-radius:20px;padding:24px;display:grid;gap:12px}.home-hero strong{font-size:clamp(28px,4vw,48px)}.home-stat{border:1px solid #94a3b844;border-radius:16px;padding:16px;display:grid;gap:8px}.home-stat strong{font-size:22px}.eb-toast{position:fixed;bottom:90px;right:20px;z-index:9999;background:#166534;color:white;padding:16px 24px;border-radius:12px;box-shadow:0 6px 24px #0003}@media(max-width:760px){.home-overview{grid-template-columns:1fr 1fr}.home-stat:last-child{grid-column:1/-1}}
+
+.profile-nav{display:flex;align-items:center;gap:12px}.profile-avatar,.school-logo{width:42px;height:42px;object-fit:contain;border-radius:50%;display:inline-grid;place-items:center;background:#ea580c;color:white}.profile-menu{position:relative}.profile-menu summary{cursor:pointer;list-style:none}.profile-menu[open]{padding:12px;border:1px solid #94a3b855;border-radius:12px}.profile-menu input{max-width:220px}
